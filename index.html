@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pies Before Guys - Home Bakery</title>
+    
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@400;700&display=swap');
+    </style>
+    
+    <style>
+        /* === GLOBAL STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* === COLOR PALETTE === */
+        :root {
+            --brown: #5C3317;
+            --cream: #FDF6EC;
+            --gold: #C9A84C;
+            --dark-brown: #3e2212;
+            --light-cream: #fef9f3;
+        }
+        
+        /* === NAVBAR === */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--cream);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--brown);
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--brown);
+            font-weight: 700;
+            position: relative;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--brown);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+        
+        /* === MOBILE NAVBAR === */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background-color: var(--cream);
+                padding: 2rem;
+                gap: 1rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                max-height: 400px;
+            }
+            
+            .nav-links a::after {
+                display: none;
+            }
+        }
+        
+        /* === HERO SECTION === */
+        .hero {
+            background: linear-gradient(rgba(92, 51, 23, 0.6), rgba(92, 51, 23, 0.6)),
+                        url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1400') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--cream);
+            padding: 2rem;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            font-style: italic;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--gold);
+            color: var(--brown);
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--brown);
+            color: var(--cream);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* === MAIN CONTENT === */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid #e0d5c7;
+        }
+        
+        section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--brown);
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 900;
+        }
+        
+        /* === MENU SECTION === */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .menu-card {
+            background-color: var(--light-cream);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-card-content {
+            padding: 1.5rem;
+        }
+        
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--brown);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .menu-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .menu-price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        /* === CLASSES SECTION === */
+        .classes-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .classes-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--brown);
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+        
+        .classes-content p {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .classes-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .secondary-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--brown);
+            color: var(--cream);
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .secondary-button:hover {
+            background-color: var(--gold);
+            color: var(--brown);
+            transform: scale(1.05);
+        }
+        
+        /* === DELIVERY SECTION === */
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .delivery-card {
+            background-color: var(--light-cream);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .delivery-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--brown);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+        
+        .delivery-card p {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        
+        .delivery-card a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        
+        .delivery-card a:hover {
+            color: var(--brown);
+            text-decoration: underline;
+        }
+        
+        /* === FOOTER === */
+        footer {
+            background-color: var(--brown);
+            color: var(--cream);
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+        
+        .footer-section h4 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            font-weight: 900;
+        }
+        
+        .footer-section p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: var(--cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--cream);
+            transform: scale(1.1);
+        }
+        
+        .social-links svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--brown);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .classes-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .delivery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            nav {
+                padding: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            main {
+                padding: 0 1rem;
+            }
+            
+            nav {
+                padding: 0.8rem 1rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            section {
+                padding: 2rem 0;
+            }
+            
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .secondary-button {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- === NAVBAR === -->
+    <header>
+        <nav>
+            <div class="logo">Pies Before Guys</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#classes">Classes</a></li>
+                <li><a href="#delivery">Delivery</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- === HERO SECTION === -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Pies Before Guys</h1>
+            <p>Artisan Baked Goods Made with Love</p>
+            <a href="#menu" class="cta-button">Order Now</a>
+        </div>
+    </section>
+
+    <!-- === MAIN CONTENT === -->
+    <main>
+        <!-- === MENU SECTION === -->
+        <section id="menu">
+            <h2>Our Menu</h2>
+            <div class="menu-grid">
+                <!-- Cakes Card -->
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Cakes">
+                    <div class="menu-card-content">
+                        <h3>Cakes</h3>
+                        <p>Delicious, moist cakes made from premium ingredients</p>
+                        <div class="menu-price">$15 per kg</div>
+                    </div>
+                </div>
+
+                <!-- Cookies Card -->
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600" alt="Cookies">
+                    <div class="menu-card-content">
+                        <h3>Cookies</h3>
+                        <p>Crispy, buttery cookies in various flavors</p>
+                        <div class="menu-price">$10 per dozen</div>
+                    </div>
+                </div>
+
+                <!-- Cheesecake Card -->
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1567327613485-fbc7bf196198?w=600" alt="Cheesecake">
+                    <div class="menu-card-content">
+                        <h3>Cheesecakes</h3>
+                        <p>Rich and creamy cheesecakes with unique toppings</p>
+                        <div class="menu-price">$13 per kg</div>
+                    </div>
+                </div>
+
+                <!-- Pies Card -->
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1621743478914-cc8a86d7e7b5?w=600" alt="Pies">
+                    <div class="menu-card-content">
+                        <h3>Pies</h3>
+                        <p>Savory and sweet pies with the flakiest crusts</p>
+                        <div class="menu-price">$10</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === CLASSES SECTION === -->
+        <section id="classes">
+            <h2>Baking Classes</h2>
+            <div class="classes-container">
+                <div class="classes-content">
+                    <h3>Learn the Art of Baking</h3>
+                    <p>Join us for hands-on baking classes where you'll learn the secrets behind our delicious pies, cakes, and cookies. From beginner basics to advanced techniques, our expert instructors will guide you through every step of the process.</p>
+                    <p>Whether you're interested in pastry arts, bread making, or decorating, we have a class for you. All materials and ingredients are provided. Classes are held in our cozy, fully-equipped kitchen studio.</p>
+                    <button class="secondary-button" onclick="alert('Booking form coming soon! Call us at 0717659674 to reserve your spot.')">Book a Class</button>
+                </div>
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000" alt="Baking Class" class="classes-image">
+            </div>
+        </section>
+
+        <!-- === DELIVERY SECTION === -->
+        <section id="delivery">
+            <h2>Delivery Information</h2>
+            <div class="delivery-grid">
+                <div class="delivery-card">
+                    <h3>Local Delivery</h3>
+                    <p>We offer free delivery for orders over $50 within a 10km radius. Same-day delivery available for orders placed before 2pm.</p>
+                </div>
+                <div class="delivery-card">
+                    <h3>Pick-Up Service</h3>
+                    <p>Prefer to pick up your order? Visit us during business hours to collect your freshly baked goods. Pre-order by phone or email for guaranteed availability.</p>
+                </div>
+                <div class="delivery-card">
+                    <h3>Contact Us</h3>
+                    <p><strong>Phone:</strong> <a href="tel:0717659674">0717659674</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:naamahste@gmail.com">naamahste@gmail.com</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- === FOOTER === -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-logo">Pies Before Guys</div>
+                    <p style="margin-top: 0.5rem; color: rgba(255, 255, 255, 0.8);">Artisan baked goods made with love.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <p>Monday – Friday</p>
+                    <p>7:00 AM – 5:00 PM</p>
+                    <p style="margin-top: 0.5rem; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">Closed on weekends</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <p><a href="https://www.piesbeforeguys.com" target="_blank">www.piesbeforeguys.com</a></p>
+                    <div class="social-links">
+                        <!-- Instagram Icon -->
+                        <a href="https://instagram.com" target="_blank" title="Instagram" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                            </svg>
+                        </a>
+                        <!-- Facebook Icon -->
+                        <a href="https://facebook.com" target="_blank" title="Facebook" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pies Before Guys. All rights reserved. Baked with love.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- === JAVASCRIPT === -->
+    <script>
+        /* === HAMBURGER MENU TOGGLE === */
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        const navItems = navLinks.querySelectorAll('a');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        /* === SMOOTH SCROLL BEHAVIOR === */
+        // Additional smooth scroll enhancements (HTML already has scroll-behavior: smooth)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
